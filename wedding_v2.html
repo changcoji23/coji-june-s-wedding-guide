@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>可吉 &amp; 俊 · 婚禮賓客指南</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --cream: #FAF7F2;
+  --white: #FFFFFF;
+  --rose: #C4978A;
+  --rose-light: #F3EAE7;
+  --sage: #9BAA8E;
+  --sage-light: #EBF0E8;
+  --dark: #2C2420;
+  --mid: #6B5B52;
+  --muted: #9B8B83;
+  --border: #E8DDD6;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: -apple-system, 'PingFang TC', 'Hiragino Sans', 'Noto Sans TC', 'Helvetica Neue', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+
+/* ── WEATHER & COUNTDOWN BAR ── */
+.info-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.info-card {
+  flex: 1;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.info-card-main {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-card-sub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.weather-icon { font-size: 20px; }
+
+/* ── LANG BAR ── */
+.lang-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 16px;
+}
+
+.lang-toggle {
+  display: flex;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  transition: color 0.2s, background 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.lang-btn.active {
+  background: var(--dark);
+  color: white;
+  border-radius: 18px;
+}
+
+/* ── HERO ── */
+.hero {
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg opacity='0.2'%3E%3C!-- 葉子（最底層）--%3E%3Cellipse cx='62' cy='30' rx='12' ry='5' fill='%239BAA8E' transform='rotate(-40,62,30)'/%3E%3Cellipse cx='18' cy='72' rx='11' ry='4' fill='%239BAA8E' transform='rotate(30,18,72)'/%3E%3Cellipse cx='296' cy='36' rx='13' ry='5' fill='%239BAA8E' transform='rotate(40,296,36)'/%3E%3Cellipse cx='338' cy='78' rx='10' ry='4' fill='%239BAA8E' transform='rotate(-25,338,78)'/%3E%3Cellipse cx='68' cy='338' rx='12' ry='4' fill='%239BAA8E' transform='rotate(-30,68,338)'/%3E%3Cellipse cx='22' cy='290' rx='10' ry='4' fill='%239BAA8E' transform='rotate(50,22,290)'/%3E%3Cellipse cx='292' cy='300' rx='13' ry='5' fill='%239BAA8E' transform='rotate(35,292,300)'/%3E%3Cellipse cx='340' cy='342' rx='11' ry='4' fill='%239BAA8E' transform='rotate(-45,340,342)'/%3E%3C!-- 花1 左上 5瓣 --%3E%3Cg transform='translate(38,52)'%3E%3Ccircle cx='0' cy='-11' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='10.5' cy='-3.4' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='6.5' cy='9' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='-6.5' cy='9' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='-10.5' cy='-3.4' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%23C4978A'/%3E%3C/g%3E%3C!-- 花2 右上 5瓣 --%3E%3Cg transform='translate(318,58) rotate(15)'%3E%3Ccircle cx='0' cy='-10' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='9.5' cy='-3.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='5.9' cy='8.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='-5.9' cy='8.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='-9.5' cy='-3.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%23C4978A'/%3E%3C/g%3E%3C!-- 花3 左下 5瓣 --%3E%3Cg transform='translate(45,312) rotate(-10)'%3E%3Ccircle cx='0' cy='-10' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='9.5' cy='-3.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='5.9' cy='8.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='-5.9' cy='8.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='-9.5' cy='-3.1' r='8' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%23C4978A'/%3E%3C/g%3E%3C!-- 花4 右下 5瓣 --%3E%3Cg transform='translate(315,320) rotate(20)'%3E%3Ccircle cx='0' cy='-11' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='10.5' cy='-3.4' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='6.5' cy='9' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='-6.5' cy='9' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='-10.5' cy='-3.4' r='9' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%23C4978A'/%3E%3C/g%3E%3C!-- 小花 左側中間 5瓣 --%3E%3Cg transform='translate(15,182)'%3E%3Ccircle cx='0' cy='-7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='6.7' cy='-2.2' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='4.1' cy='5.7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='-4.1' cy='5.7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='-6.7' cy='-2.2' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23C4978A'/%3E%3C/g%3E%3C!-- 小花 右側中間 5瓣 --%3E%3Cg transform='translate(348,178) rotate(30)'%3E%3Ccircle cx='0' cy='-7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='6.7' cy='-2.2' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='4.1' cy='5.7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='-4.1' cy='5.7' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='-6.7' cy='-2.2' r='6' fill='%23EDE8DF'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23C4978A'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: cover;
+  text-align: center;
+  padding: 56px 24px 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--sage-light);
+  color: var(--sage);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.hero-names {
+  font-size: 48px;
+  font-weight: 200;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hero-names .amp { color: var(--rose); }
+
+.hero-kr {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 28px;
+}
+
+.hero-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--border);
+  margin: 0 auto 24px;
+}
+
+.hero-info-item {
+  font-size: 14px;
+  color: var(--mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* ── STICKY NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 98;
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-scroll {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 16px;
+}
+
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  display: block;
+  -webkit-appearance: none;
+}
+
+.nav-btn.active {
+  color: var(--dark);
+  border-bottom-color: var(--rose);
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 48px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; }
+
+.tl-item {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 8px;
+}
+
+.tl-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 1px var(--rose);
+  flex-shrink: 0;
+}
+
+.tl-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, var(--rose), var(--sage));
+  margin-top: 2px;
+}
+
+.tl-item:last-child .tl-line { display: none; }
+
+.tl-content {
+  padding-bottom: 24px;
+  padding-top: 0;
+  min-width: 0;
+}
+
+.tl-item:last-child .tl-content { padding-bottom: 0; }
+
+.tl-time {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--rose);
+  margin-bottom: 2px;
+  line-height: 8px;
+  display: flex;
+  align-items: center;
+  height: 8px;
+}
+.tl-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 2px; margin-top: 6px; }
+.tl-desc  { font-size: 13px; color: var(--muted); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.card:last-child { margin-bottom: 0; }
+.card-icon  { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.card-title { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.card-body  { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+/* ── DRESS CODE ── */
+.dress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dress-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.dress-emoji { font-size: 26px; margin-bottom: 8px; }
+.dress-label { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+.dress-text  { font-size: 12px; color: var(--mid); line-height: 1.6; }
+
+.swatches { display: flex; justify-content: center; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+.swatch   { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.dot      { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+
+.avoid-note {
+  background: var(--rose-light);
+  border: 1px solid rgba(196,151,138,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── TRANSPORT ── */
+.transport-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.transport-block:last-child { margin-bottom: 0; }
+
+.transport-head {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.transport-head.sage { background: var(--sage-light); }
+.transport-head.rose { background: var(--rose-light); }
+
+.transport-head-icon  { font-size: 18px; }
+.transport-head-title { font-size: 14px; font-weight: 600; color: var(--dark); }
+.transport-head-sub   { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.transport-body       { padding: 16px 18px; }
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.step:last-of-type { margin-bottom: 0; }
+
+.step-num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-num.rose { background: var(--rose); }
+
+.tip {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #FFF8EE;
+  border-left: 3px solid #E8C07A;
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── MAP BUTTON ── */
+.map-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  text-decoration: none;
+  margin-bottom: 20px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.map-btn:active { background: var(--cream); }
+
+.map-btn-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: var(--sage-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.map-btn-name { font-size: 14px; font-weight: 600; color: var(--dark); }
+.map-btn-addr { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.map-btn-arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
+
+/* ── TICKET ── */
+.ticket-wrap {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.ticket-head {
+  background: linear-gradient(135deg, var(--rose), #B8897C);
+  padding: 18px;
+  color: white;
+}
+
+.ticket-head-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.ticket-head-sub   { font-size: 12px; opacity: 0.85; }
+.ticket-body       { background: var(--white); padding: 18px; }
+
+.phrase-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.phrase-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.phrase-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 13px;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.copy-btn:active { opacity: 0.75; }
+
+/* ── SPOTS ── */
+.spots-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #F0EBE3, #E8E0D5);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  text-decoration: none;
+}
+
+.spots-btn:active { opacity: 0.75; }
+.spots-icon  { font-size: 30px; flex-shrink: 0; }
+.spots-title { font-size: 16px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+.spots-sub   { font-size: 12px; color: var(--mid); }
+.spots-arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--dark);
+  text-align: center;
+  padding: 48px 24px;
+  color: rgba(250,247,242,0.4);
+}
+
+.footer-names { font-size: 30px; font-weight: 200; color: rgba(250,247,242,0.9); margin-bottom: 6px; }
+.footer-date  { font-size: 12px; letter-spacing: 0.15em; }
+
+/* ── LANG SWITCH ANIMATION ── */
+[data-zh], [data-ja] { transition: opacity 0.15s; }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn"        id="btn-ja" onclick="setLang('ja')">日本語</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge" data-zh="혼례 · 婚禮賓客指南" data-ja="혼례 · 結婚式ゲストガイド">혼례 · 婚禮賓客指南</div>
+  <div class="hero-names">可吉 <span class="amp">&amp;</span> 俊</div>
+  <div class="hero-kr">코지와 준의 결혼식에 오신 것을 환영합니다</div>
+  <div class="hero-divider"></div>
+  <div class="hero-info-item">
+    <span>📅</span>
+    <span data-zh="2026年4月19日（日）· 上午 11:00" data-ja="2026年4月19日（日）· 午前 11:00">2026年4月19日（日）· 上午 11:00</span>
+  </div>
+  <div class="hero-info-item">
+    <span>📍</span>
+    <span data-zh="慶山鄉校 경산향교" data-ja="慶山郷校 경산향교">慶山鄉校 경산향교</span>
+  </div>
+</header>
+
+<!-- WEATHER & COUNTDOWN BAR -->
+<div class="info-bar">
+  <div class="info-card">
+    <div class="info-card-label" id="countdown-label" data-zh="婚禮倒數" data-ja="結婚式まで">婚禮倒數</div>
+    <div class="info-card-main" id="countdown-main">—</div>
+    <div class="info-card-sub"  id="countdown-sub"  data-zh="2026年4月19日" data-ja="2026年4月19日">2026年4月19日</div>
+  </div>
+  <div class="info-card">
+    <div class="info-card-label" id="weather-label" data-zh="大邱即時天氣" data-ja="大邱・現在の天気">大邱即時天氣</div>
+    <div class="info-card-main" id="weather-main"><span id="weather-icon">⋯</span> <span id="weather-temp">—</span></div>
+    <div class="info-card-sub"  id="weather-sub"  data-zh="載入中…" data-ja="読み込み中…">載入中…</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-scroll">
+    <button class="nav-btn" onclick="scrollToSection('ceremony')"  data-zh="婚禮流程" data-ja="式の流れ">婚禮流程</button>
+    <button class="nav-btn" onclick="scrollToSection('notice')"    data-zh="注意事項" data-ja="注意事項">注意事項</button>
+    <button class="nav-btn" onclick="scrollToSection('dresscode')" data-zh="著裝建議" data-ja="服装案内">著裝建議</button>
+    <button class="nav-btn" onclick="scrollToSection('transport')" data-zh="交通指南" data-ja="交通案内">交通指南</button>
+    <button class="nav-btn" onclick="scrollToSection('ticket')"    data-zh="領餐卷"   data-ja="食券受取">領餐卷</button>
+    <button class="nav-btn" onclick="scrollToSection('spots')"     data-zh="吃喝玩樂" data-ja="おすすめ">吃喝玩樂</button>
+  </div>
+</nav>
+
+<!-- 婚禮流程 -->
+<section class="section" id="ceremony">
+  <div class="section-eyebrow">Ceremony</div>
+  <h2 class="section-title" data-zh="婚禮流程" data-ja="式の流れ">婚禮流程</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">11:00 前</div>
+        <div class="tl-title" data-zh="📋 報到 · 領餐卷" data-ja="📋 受付 · 食券受取">📋 報到 · 領餐卷</div>
+        <div class="tl-desc"  data-zh="抵達後找收禮金位置，出示韓文領取餐卷" data-ja="会場に着いたらご祝儀受付へ行き、韓国語フレーズを見せて食券を受け取ってください">抵達後找收禮金位置，出示韓文領取餐卷</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">10:20</div>
+        <div class="tl-title" data-zh="📸 新娘合影時間" data-ja="📸 新婦との記念撮影">📸 新娘合影時間</div>
+        <div class="tl-desc"  data-zh="想與新娘合照請提早到場" data-ja="新婦と写真を撮りたい方はお早めにお越しください">想與新娘合照請提早到場</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">11:00</div>
+        <div class="tl-title" data-zh="🎎 韓式傳統婚禮儀式" data-ja="🎎 韓国伝統婚礼の儀式">🎎 韓式傳統婚禮儀式</div>
+        <div class="tl-desc"  data-zh="正式韓國傳統婚禮（전통혼례）" data-ja="正式な韓国伝統婚礼（전통혼례）">正式韓國傳統婚禮（전통혼례）</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">11:30</div>
+        <div class="tl-title" data-zh="📷 親友合照" data-ja="📷 集合写真">📷 親友合照</div>
+        <div class="tl-desc"  data-zh="順序：家人 → 親戚 → 朋友" data-ja="順番：ご家族 → 親族 → 友人">順序：家人 → 親戚 → 朋友</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">12:00</div>
+        <div class="tl-title" data-zh="🍽️ Buffet 喜宴" data-ja="🍽️ 披露宴ビュッフェ">🍽️ Buffet 喜宴</div>
+        <div class="tl-desc"  data-zh="新人換裝後會逐桌與親友打招呼" data-ja="新郎新婦がお色直し後、各テーブルを回ってご挨拶します">新人換裝後會逐桌與親友打招呼</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 注意事項 -->
+<section class="section" id="notice">
+  <div class="section-eyebrow">Notes</div>
+  <h2 class="section-title" data-zh="注意事項" data-ja="注意事項">注意事項</h2>
+  <div class="card">
+    <div class="card-icon">🧧</div>
+    <div>
+      <div class="card-title" data-zh="請不要準備禮金" data-ja="ご祝儀はご不要です">請不要準備禮金</div>
+      <div class="card-body"  data-zh="千里迢迢來參與，對新人來說已經是最好的禮物了 🥹" data-ja="はるばる来てくださること自体が、新郎新婦にとって最高のプレゼントです 🥹">千里迢迢來參與，對新人來說已經是最好的禮物了 🥹</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🪑</div>
+    <div>
+      <div class="card-title" data-zh="自由入座" data-ja="自由着席">自由入座</div>
+      <div class="card-body"  data-zh="現場沒有固定座位，先到先選，自行尋找喜歡的位置入座即可。" data-ja="席は自由席です。お好きな席にお座りください。">現場沒有固定座位，先到先選，自行尋找喜歡的位置入座即可。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon">⏰</div>
+    <div>
+      <div class="card-title" data-zh="合影請早一點來" data-ja="写真撮影は早めにお越しを">合影請早一點來</div>
+      <div class="card-body"  data-zh="想與新娘拍照留念，請於 <strong>10:30 前抵達</strong>，儀式開始前有專屬合影時間。" data-ja="新婦と記念撮影をご希望の方は、<strong>10:30 までにお越しください</strong>。式の前に撮影時間を設けています。">想與新娘拍照留念，請於 <strong>10:30 前抵達</strong>，儀式開始前有專屬合影時間。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🥂</div>
+    <div>
+      <div class="card-title" data-zh="新人會來找你們" data-ja="新郎新婦がご挨拶に伺います">新人會來找你們</div>
+      <div class="card-body"  data-zh="Buffet 用餐期間，新人換裝後會逐桌問候，不要跑太遠喔！" data-ja="お食事中、お色直しを終えた新郎新婦が各テーブルを回ります。遠くへ行かないでくださいね！">Buffet 用餐期間，新人換裝後會逐桌問候，不要跑太遠喔！</div>
+    </div>
+  </div>
+</section>
+
+<!-- 著裝建議 -->
+<section class="section" id="dresscode">
+  <div class="section-eyebrow">Dress Code</div>
+  <h2 class="section-title" data-zh="著裝建議" data-ja="服装案内">著裝建議</h2>
+  <div class="dress-grid">
+    <div class="dress-card">
+      <div class="dress-emoji">👗</div>
+      <div class="dress-label" data-zh="女生" data-ja="女性">女生</div>
+      <div class="dress-text"  data-zh="過膝洋裝、西裝套裝、連身褲裝" data-ja="膝下丈のワンピース、スーツ、オールインワン">過膝洋裝、西裝套裝、連身褲裝</div>
+      <div class="swatches">
+        <div class="swatch"><div class="dot" style="background:#E8C4C0"></div><span data-zh="粉" data-ja="ピンク">粉</span></div>
+        <div class="swatch"><div class="dot" style="background:#B8C8D8"></div><span data-zh="藍" data-ja="ブルー">藍</span></div>
+        <div class="swatch"><div class="dot" style="background:#D4C4AA"></div><span data-zh="奶茶" data-ja="ベージュ">奶茶</span></div>
+        <div class="swatch"><div class="dot" style="background:#3C3C3C"></div><span data-zh="深色" data-ja="ダーク">深色</span></div>
+      </div>
+    </div>
+    <div class="dress-card">
+      <div class="dress-emoji">👔</div>
+      <div class="dress-label" data-zh="男生" data-ja="男性">男生</div>
+      <div class="dress-text"  data-zh="西裝（可不打領帶）或襯衫搭配休閒長褲" data-ja="スーツ（ネクタイ任意）またはシャツ＋スラックス">西裝（可不打領帶）或襯衫搭配休閒長褲</div>
+      <div class="swatches">
+        <div class="swatch"><div class="dot" style="background:#2C3E50"></div><span data-zh="深藍" data-ja="ネイビー">深藍</span></div>
+        <div class="swatch"><div class="dot" style="background:#555"></div><span data-zh="灰" data-ja="グレー">灰</span></div>
+        <div class="swatch"><div class="dot" style="background:#111"></div><span data-zh="黑" data-ja="黒">黑</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="avoid-note">
+    <span>✕</span>
+    <span data-zh="請避免全身純白色，以免與新娘服裝撞色" data-ja="純白のコーデはご遠慮ください（新婦の衣装と被るため）">請避免全身純白色，以免與新娘服裝撞色</span>
+  </div>
+</section>
+
+<!-- 交通指南 -->
+<section class="section" id="transport">
+  <div class="section-eyebrow">Getting There</div>
+  <h2 class="section-title" data-zh="交通指南" data-ja="交通案内">交通指南</h2>
+
+  <button class="map-btn" onclick="copyAddr(this)">
+    <div class="map-btn-icon">📍</div>
+    <div>
+      <div class="map-btn-name">경산향교（慶山鄉校）</div>
+      <div class="map-btn-addr">경북 경산시 향교길 14-19</div>
+    </div>
+    <div class="map-btn-arrow" id="addr-hint" data-zh="點擊複製地址" data-ja="タップでコピー" style="font-size:11px;color:var(--muted);text-align:right;line-height:1.4;">點擊<br>複製地址</div>
+  </button>
+
+  <div class="transport-block">
+    <div class="transport-head sage">
+      <div class="transport-head-icon">🚗</div>
+      <div>
+        <div class="transport-head-title" data-zh="方案 A · 直接搭 Uber" data-ja="プラン A · Uber で直行">方案 A · 直接搭 Uber</div>
+        <div class="transport-head-sub"   data-zh="最省事，建議共乘" data-ja="最も手軽・相乗りがおすすめ">最省事，建議共乘</div>
+      </div>
+    </div>
+    <div class="transport-body">
+      <div class="step"><div class="step-num">1</div><span data-zh="搜尋 <strong>「경산향교」</strong>，車程約 30–45 分鐘" data-ja="<strong>「경산향교」</strong> を検索、所要時間：約 30〜45 分">搜尋 <strong>「경산향교」</strong>，車程約 30–45 分鐘</span></div>
+      <div class="tip" data-zh="💡 建議四人一起搭車比較划算！找不到人拼車，歡迎問新娘 😊" data-ja="💡 4人で相乗りすると割り勘でお得！ 同乗者が見つからない場合は新婦にご連絡ください 😊">💡 建議四人一起搭車比較划算！找不到人拼車，歡迎問新娘 😊</div>
+    </div>
+  </div>
+
+  <div class="transport-block">
+    <div class="transport-head rose">
+      <div class="transport-head-icon">🚆</div>
+      <div>
+        <div class="transport-head-title" data-zh="方案 B · 火車 + Uber" data-ja="プラン B · 電車 + Uber">方案 B · 火車 + Uber</div>
+        <div class="transport-head-sub"   data-zh="先搭火車再接駁" data-ja="電車で移動後 Uber に乗換え">先搭火車再接駁</div>
+      </div>
+    </div>
+    <div class="transport-body">
+      <div class="step"><div class="step-num rose">1</div><span data-zh="從 <strong>大邱站（대구역）</strong> 搭乘火車" data-ja="<strong>大邱駅（대구역）</strong> から電車に乗車">從 <strong>大邱站（대구역）</strong> 搭乘火車</span></div>
+      <div class="step"><div class="step-num rose">2</div><span data-zh="在 <strong>慶山站（경산역）1 號出口</strong> 下車" data-ja="<strong>慶山駅（경산역）1番出口</strong> で下車">在 <strong>慶山站（경산역）1 號出口</strong> 下車</span></div>
+      <div class="step"><div class="step-num rose">3</div><span data-zh="轉乘 Uber 搜尋 <strong>「경산향교」</strong>，車程約 6 分鐘左右" data-ja="Uber に乗り換え、<strong>「경산향교」</strong> を検索。所要時間：約 6 分">轉乘 Uber 搜尋 <strong>「경산향교」</strong>，車程約 6 分鐘左右</span></div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:16px;"
+       data-zh="🏮 看到涼亭之後還要再往上一點，看到一個韓屋大門才是入口喔！"
+       data-ja="🏮 東屋が見えてもそのまま上へ進んでください。韓屋の大きな門が見えたらそこが入口です！">
+    🏮 看到涼亭之後還要再往上一點，看到一個韓屋大門才是入口喔！
+  </div>
+</section>
+
+<!-- 領餐卷 -->
+<section class="section" id="ticket">
+  <div class="section-eyebrow">Meal Ticket</div>
+  <h2 class="section-title" data-zh="如何領取餐卷" data-ja="食券の受け取り方">如何領取餐卷</h2>
+  <div class="ticket-wrap">
+    <div class="ticket-head">
+      <div class="ticket-head-title" data-zh="到場後第一步：領餐卷" data-ja="会場到着後まず最初に：食券を受け取る">到場後第一步：領餐卷</div>
+      <div class="ticket-head-sub"   data-zh="找到收禮金位置，出示下方韓文即可" data-ja="ご祝儀受付を見つけて、下の韓国語を見せてください">找到收禮金位置，出示下方韓文即可</div>
+    </div>
+    <div class="ticket-body">
+      <div class="phrase-label" data-zh="🇰🇷 請出示此段韓文" data-ja="🇰🇷 この韓国語を見せてください">🇰🇷 請出示此段韓文</div>
+      <div class="phrase-box">
+        저희는 코지의 대만 친구들입니다.<br>
+        축의금은 이미 미리 전달했으니 식권을 주세요.
+      </div>
+      <div class="phrase-note" data-zh="📝 意思：「我們是可吉的台灣朋友，禮金已事先送達，請給我們餐卷。」" data-ja="📝 意味：「私たちはコジの台湾の友人です。ご祝儀はすでにお渡ししておりますので、食券をいただけますか。」">📝 意思：「我們是可吉的台灣朋友，禮金已事先送達，請給我們餐卷。」</div>
+      <button class="copy-btn" id="copy-btn" onclick="copyPhrase(this)">
+        <span>📋</span><span id="copy-label" data-zh=" 複製韓文" data-ja=" 韓国語をコピー"> 複製韓文</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 吃喝玩樂 -->
+<section class="section" id="spots">
+  <div class="section-eyebrow" data-zh="Explore 慶北" data-ja="Explore 慶北">Explore 慶北</div>
+  <h2 class="section-title" data-zh="吃喝玩樂推薦" data-ja="グルメ＆観光スポット">吃喝玩樂推薦</h2>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:16px;line-height:1.7;"
+     data-zh="一般大邱會搭配慶州或是釜山一起玩，所以新娘精心整理了大邱、釜山、慶州周邊的美食與景點，讓你婚禮之餘也能盡情探索韓國！"
+     data-ja="大邱は慶州や釜山とセットで観光するのが定番です。花嫁が大邱・釜山・慶州周辺のグルメ・観光スポットをまとめました。結婚式の合間にぜひ韓国を楽しんでください！">
+    一般大邱會搭配慶州或是釜山一起玩，所以新娘精心整理了大邱、釜山、慶州周邊的美食與景點，讓你婚禮之餘也能盡情探索韓國！
+  </p>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+    <a href="https://creatrip.com/blog/1783/%E9%9F%93%E5%9C%8B%E6%85%B6%E5%B7%9E%E6%97%85%E9%81%8A%E7%B8%BD%E6%95%B4%E7%90%86" target="_blank" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;">🚄</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;color:var(--dark);"
+             data-zh="東大邱 → 慶州" data-ja="東大邱 → 慶州">東大邱 → 慶州</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:1px;"
+             data-zh="KTX 約 17 分鐘・充滿歷史文化氣息的古城" data-ja="KTX 約17分・歴史と文化が薫る古都">KTX 約 17 分鐘・充滿歷史文化氣息的古城</div>
+      </div>
+      <span style="color:var(--muted);font-size:16px;">›</span>
+    </a>
+    <a href="https://creatrip.com/zh-TW/blog/4027" target="_blank" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;">🚄</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;color:var(--dark);"
+             data-zh="東大邱 → 釜山" data-ja="東大邱 → 釜山">東大邱 → 釜山</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:1px;"
+             data-zh="KTX 約 40 分鐘・依山傍海的韓國第二大港口城市" data-ja="KTX 約40分・山と海に囲まれた韓国第二の港湾都市">KTX 約 40 分鐘・依山傍海的韓國第二大港口城市</div>
+      </div>
+      <span style="color:var(--muted);font-size:16px;">›</span>
+    </a>
+  </div>
+  <a href="https://maps.app.goo.gl/pP6tq9kxPKzmDsuT7" target="_blank" class="spots-btn">
+    <div class="spots-icon">🗺️</div>
+    <div>
+      <div class="spots-title" data-zh="查看完整推薦清單" data-ja="おすすめスポット一覧を見る">查看完整推薦清單</div>
+      <div class="spots-sub"   data-zh="Google Maps · 餐廳 · 景點 · 咖啡廳" data-ja="Google Maps · レストラン · 観光地 · カフェ">Google Maps · 餐廳 · 景點 · 咖啡廳</div>
+    </div>
+    <div class="spots-arrow">›</div>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-names">可吉 &amp; 俊</div>
+  <div class="footer-date">2026 · 04 · 19 · 경산향교</div>
+</footer>
+
+<script>
+// ── Language switch ──
+var currentLang = 'zh';
+
+function setLang(lang) {
+  currentLang = lang;
+
+  // Toggle button styles
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+
+  // Update all elements with data-zh / data-ja
+  document.querySelectorAll('[data-zh]').forEach(function(el) {
+    var text = el.getAttribute('data-' + lang);
+    if (text !== null) el.innerHTML = text;
+  });
+
+  // Update copy button label separately (it can be reset by copyPhrase)
+  var copyLabel = document.getElementById('copy-label');
+  if (copyLabel) copyLabel.innerHTML = lang === 'zh' ? ' 複製韓文' : ' 韓国語をコピー';
+
+  // Update html lang attribute
+  document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'ja';
+}
+
+// ── Scroll to section (avoids iframe link interception) ──
+function scrollToSection(id) {
+  var target = document.getElementById(id);
+  if (!target) return;
+  var navH  = document.querySelector('.nav')      ? document.querySelector('.nav').offsetHeight      : 52;
+  var infoH = document.querySelector('.info-bar') ? document.querySelector('.info-bar').offsetHeight : 0;
+  var offset = target.getBoundingClientRect().top + window.scrollY - navH;
+  window.scrollTo({ top: offset, behavior: 'smooth' });
+  // Scroll active tab into view
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+      b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+}
+
+// ── Active nav highlight on scroll ──
+var sections = document.querySelectorAll('section[id]');
+var navBtns  = document.querySelectorAll('.nav-btn');
+
+function updateNav() {
+  var scrollY = window.scrollY + 80;
+  var current = '';
+  sections.forEach(function(sec) {
+    if (sec.offsetTop <= scrollY) current = sec.id;
+  });
+  navBtns.forEach(function(btn) {
+    btn.classList.remove('active');
+    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes("'" + current + "'")) btn.classList.add('active');
+  });
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ── Copy Korean phrase ──
+function copyPhrase(btn) {
+  var text = "저희는 코지의 대만 친구들입니다.\n축의금은 이미 미리 전달했으니 식권을 주세요.";
+  var doneZh = '<span>✓</span><span> 已複製！</span>';
+  var doneJa = '<span>✓</span><span> コピーしました！</span>';
+  var resetZh = '<span>📋</span><span id="copy-label" data-zh=" 複製韓文" data-ja=" 韓国語をコピー"> 複製韓文</span>';
+  var resetJa = '<span>📋</span><span id="copy-label" data-zh=" 複製韓文" data-ja=" 韓国語をコピー"> 韓国語をコピー</span>';
+
+  var done  = currentLang === 'zh' ? doneZh  : doneJa;
+  var reset = currentLang === 'zh' ? resetZh : resetJa;
+
+  function onSuccess() {
+    btn.innerHTML = done;
+    setTimeout(function() { btn.innerHTML = reset; }, 2500);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(function() { fallback(text, onSuccess); });
+  } else { fallback(text, onSuccess); }
+}
+
+
+// ── Countdown ──
+function updateCountdown() {
+  var wedding = new Date('2026-04-19T11:00:00+09:00');
+  var now = new Date();
+  var diff = wedding - now;
+  var el = document.getElementById('countdown-main');
+  if (!el) return;
+  if (diff <= 0) {
+    el.textContent = currentLang === 'zh' ? '今天！🎊' : '今日！🎊';
+    return;
+  }
+  var days    = Math.floor(diff / 86400000);
+  var hours   = Math.floor((diff % 86400000) / 3600000);
+  var minutes = Math.floor((diff % 3600000) / 60000);
+  if (days > 0) {
+    el.textContent = days + (currentLang === 'zh' ? ' 天' : ' 日');
+    document.getElementById('countdown-sub').textContent =
+      currentLang === 'zh' ? days + ' 天 ' + hours + ' 時 ' + minutes + ' 分' : days + ' 日 ' + hours + ' 時間 ' + minutes + ' 分';
+  } else {
+    el.textContent = hours + ':' + String(minutes).padStart(2,'0');
+    document.getElementById('countdown-sub').textContent =
+      currentLang === 'zh' ? '還有 ' + hours + ' 小時！' : 'あと ' + hours + ' 時間！';
+  }
+}
+
+// ── Weather: 大邱 real-time (Open-Meteo current_weather + feels_like) ──
+// lat 35.8714, lon 128.6014
+function loadWeather() {
+  var url = 'https://api.open-meteo.com/v1/forecast'
+    + '?latitude=35.8714&longitude=128.6014'
+    + '&current=temperature_2m,apparent_temperature,weathercode,relative_humidity_2m'
+    + '&timezone=Asia%2FSeoul';
+
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var cur  = d.current;
+      var code = cur.weathercode;
+      var temp = Math.round(cur.temperature_2m);
+      var feel = Math.round(cur.apparent_temperature);
+      var humi = cur.relative_humidity_2m;
+      var icon = wxIcon(code);
+      var descZh = wxDescZh(code);
+      var descJa = wxDescJa(code);
+
+      document.getElementById('weather-icon').textContent = icon;
+      document.getElementById('weather-temp').textContent = temp + '°C';
+
+      var subZh = descZh + '・體感 ' + feel + '°・濕度 ' + humi + '%';
+      var subJa = descJa + '・体感 ' + feel + '°・湿度 ' + humi + '%';
+      document.getElementById('weather-sub').setAttribute('data-zh', subZh);
+      document.getElementById('weather-sub').setAttribute('data-ja', subJa);
+      document.getElementById('weather-sub').textContent = currentLang === 'zh' ? subZh : subJa;
+
+      // Also update label to show it's real-time
+      var lblZh = '大邱即時天氣';
+      var lblJa = '大邱・現在の天気';
+      document.getElementById('weather-label').setAttribute('data-zh', lblZh);
+      document.getElementById('weather-label').setAttribute('data-ja', lblJa);
+      document.getElementById('weather-label').textContent = currentLang === 'zh' ? lblZh : lblJa;
+    })
+    .catch(function() {
+      document.getElementById('weather-icon').textContent = '🌸';
+      document.getElementById('weather-temp').textContent = '—';
+      var subZh = '無法取得天氣資訊';
+      var subJa = '天気情報を取得できません';
+      document.getElementById('weather-sub').setAttribute('data-zh', subZh);
+      document.getElementById('weather-sub').setAttribute('data-ja', subJa);
+      document.getElementById('weather-sub').textContent = currentLang === 'zh' ? subZh : subJa;
+    });
+}
+
+function wxIcon(c) {
+  if (c === 0)  return '☀️';
+  if (c <= 2)   return '🌤️';
+  if (c === 3)  return '☁️';
+  if (c <= 48)  return '🌫️';
+  if (c <= 55)  return '🌦️';
+  if (c <= 67)  return '🌧️';
+  if (c <= 77)  return '❄️';
+  if (c <= 82)  return '🌦️';
+  return '⛈️';
+}
+
+function wxDescZh(c) {
+  if (c === 0)  return '晴天';
+  if (c <= 2)   return '局部多雲';
+  if (c === 3)  return '陰天';
+  if (c <= 48)  return '有霧';
+  if (c <= 55)  return '毛毛雨';
+  if (c <= 67)  return '有雨';
+  if (c <= 77)  return '有雪';
+  if (c <= 82)  return '陣雨';
+  return '雷雨';
+}
+
+function wxDescJa(c) {
+  if (c === 0)  return '快晴';
+  if (c <= 2)   return '一部曇り';
+  if (c === 3)  return '曇り';
+  if (c <= 48)  return '霧';
+  if (c <= 55)  return '霧雨';
+  if (c <= 67)  return '雨';
+  if (c <= 77)  return '雪';
+  if (c <= 82)  return 'にわか雨';
+  return '雷雨';
+}
+
+updateCountdown();
+setInterval(updateCountdown, 30000);
+loadWeather();
+
+function copyAddr(btn) {
+  var text = '경북 경산시 향교길 14-19';
+  var hint = document.getElementById('addr-hint');
+  function onOk() {
+    if (hint) hint.innerHTML = currentLang === 'zh' ? '已複製！✓' : 'コピー済！✓';
+    setTimeout(function() {
+      if (hint) hint.innerHTML = currentLang === 'zh' ? '點擊<br>複製地址' : 'タップで<br>コピー';
+    }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onOk).catch(function() { fallback(text, onOk); });
+  } else { fallback(text, onOk); }
+}
+
+function fallback(text, cb) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
